@@ -8,6 +8,13 @@
       }
     },
     {
+      "path": "pages/goods/search",
+      "style": {
+        "navigationStyle": "custom",
+        "navigationBarTitleText": "搜索"
+      }
+    },
+    {
       "path": "pages/goods/detail",
       "style": {
         "navigationBarTitleText": "商品详情"
@@ -17,6 +24,25 @@
       "path": "pages/category/category",
       "style": {
         "navigationBarTitleText": "分类"
+      }
+    },
+    {
+      "path": "pages/ai/ai",
+      "style": {
+        "navigationStyle": "custom",
+        "navigationBarTitleText": "AI"
+      }
+    },
+    {
+      "path": "pages/message/message",
+      "style": {
+        "navigationBarTitleText": "消息"
+      }
+    },
+    {
+      "path": "pages/mine/mine",
+      "style": {
+        "navigationBarTitleText": "我的"
       }
     }
   ],
@@ -33,6 +59,18 @@
       {
         "pagePath": "pages/category/category",
         "text": "分类"
+      },
+      {
+        "pagePath": "pages/ai/ai",
+        "text": "AI"
+      },
+      {
+        "pagePath": "pages/message/message",
+        "text": "消息"
+      },
+      {
+        "pagePath": "pages/mine/mine",
+        "text": "我的"
       }
     ]
   },

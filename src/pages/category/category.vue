@@ -1,32 +1,41 @@
 <template>
   <view class="page">
-    <!-- 左侧一级菜单：占 1/4 宽，点击切换右侧二级分类 -->
-    <scroll-view class="menu" scroll-y>
-      <view
-        class="menu-item"
-        :class="{ active: currentMenuId === item.id }"
-        v-for="item in menuList"
-        :key="item.id"
-        @click="selectMenu(item.id)"
-      >
-        <text class="menu-name">{{ item.name }}</text>
-      </view>
-    </scroll-view>
+    <!-- 顶部搜索框：占位样式，后续接搜索逻辑 -->
+    <view class="search-box">
+      <text class="search-icon">🔍</text>
+      <text class="search-placeholder">搜索商品（占位）</text>
+    </view>
 
-    <!-- 右侧二级分类：占 3/4 宽，两列网格，暂不跳转 -->
-    <scroll-view class="content" scroll-y>
-      <view class="content-title">
-        <text>{{ currentMenuName }}（占位）</text>
-      </view>
-      <view class="cate-grid">
-        <view class="cate-item" v-for="sub in currentSubList" :key="sub.id">
-          <view class="cate-icon" :style="{ backgroundColor: sub.color }">
-            <text>{{ sub.icon }}</text>
-          </view>
-          <text class="cate-name">{{ sub.name }}</text>
+    <!-- 左右分栏区域：搜索框下方占满剩余高度 -->
+    <view class="body">
+      <!-- 左侧一级菜单：占 1/4 宽，点击切换右侧二级分类 -->
+      <scroll-view class="menu" scroll-y>
+        <view
+          class="menu-item"
+          :class="{ active: currentMenuId === item.id }"
+          v-for="item in menuList"
+          :key="item.id"
+          @click="selectMenu(item.id)"
+        >
+          <text class="menu-name">{{ item.name }}</text>
         </view>
-      </view>
-    </scroll-view>
+      </scroll-view>
+
+      <!-- 右侧二级分类：占 3/4 宽，两列网格，暂不跳转 -->
+      <scroll-view class="content" scroll-y>
+        <view class="content-title">
+          <text>{{ currentMenuName }}（占位）</text>
+        </view>
+        <view class="cate-grid">
+          <view class="cate-item" v-for="sub in currentSubList" :key="sub.id">
+            <view class="cate-icon" :style="{ backgroundColor: sub.color }">
+              <text>{{ sub.icon }}</text>
+            </view>
+            <text class="cate-name">{{ sub.name }}</text>
+          </view>
+        </view>
+      </scroll-view>
+    </view>
   </view>
 </template>
 
@@ -118,10 +127,37 @@ const selectMenu = (id) => {
 </script>
 
 <style scoped>
-/* 页面外层容器：左右布局，占满剩余一屏高度 */
+/* 页面外层容器：纵向布局（搜索框 + 左右分栏），占满一屏 */
 .page {
   display: flex;
+  flex-direction: column;
   height: 100vh;
+  overflow: hidden;
+}
+
+/* 顶部搜索框：白底圆角灰框，占位不触发搜索 */
+.search-box {
+  display: flex;
+  align-items: center;
+  height: 64rpx;
+  margin: 16rpx 24rpx;
+  padding: 0 24rpx;
+  background-color: #f2f2f2;
+  border-radius: 32rpx;
+}
+.search-icon {
+  font-size: 28rpx;
+  margin-right: 12rpx;
+}
+.search-placeholder {
+  font-size: 26rpx;
+  color: #999999;
+}
+
+/* 左右分栏区域：占搜索框以下的剩余高度 */
+.body {
+  flex: 1;
+  display: flex;
   overflow: hidden;
 }
 
