@@ -63,9 +63,10 @@ function onMenuTap(item) {
 const menuList = ref([
   { id: 1, name: '收货地址', icon: '📍', color: '#ffe1e1', path: '/pages/address/address' },
   { id: 2, name: '优惠券', icon: '🎟️', color: '#fffde7' },
-  { id: 3, name: '我的收藏', icon: '⭐', color: '#fff3e0' },
-  { id: 4, name: '联系客服', icon: '💬', color: '#e3f2fd' },
-  { id: 5, name: '设置', icon: '⚙️', color: '#f3e5f5' },
+  { id: 3, name: '购物车', icon: '🛒', color: '#fff8e1', path: '/pages/cart/cart' },
+  { id: 4, name: '我的收藏', icon: '⭐', color: '#fff3e0', path: '/pages/favorite/favorite' },
+  { id: 5, name: '联系客服', icon: '💬', color: '#e3f2fd' },
+  { id: 6, name: '设置', icon: '⚙️', color: '#f3e5f5' },
 ])
 
 import { ref } from 'vue'

@@ -43,12 +43,20 @@
       </view>
     </view>
 
-    <!-- 底部操作栏：加入购物车 / 立即购买，占位无请求 -->
+    <!-- 底部操作栏：左侧收藏/购物车图标入口 + 右侧加入购物车/立即购买按钮 -->
     <view class="bottom-bar">
-      <view class="bar-btn cart" @click="toastPlaceholder('已加入购物车（占位）')">
+      <view class="bar-icon-item" @tap="toggleFav">
+        <text class="bar-icon" :class="{ 'bar-icon-active': isFav }">{{ isFav ? '❤' : '🤍' }}</text>
+        <text class="bar-icon-name" :class="{ 'bar-icon-name-active': isFav }">收藏</text>
+      </view>
+      <view class="bar-icon-item" @tap="goCart">
+        <text class="bar-icon">🛒</text>
+        <text class="bar-icon-name">购物车</text>
+      </view>
+      <view class="bar-btn cart" @tap="addCart">
         <text>加入购物车</text>
       </view>
-      <view class="bar-btn buy" @click="toastPlaceholder('立即购买（占位）')">
+      <view class="bar-btn buy" @tap="toastPlaceholder('立即购买（占位）')">
         <text>立即购买</text>
       </view>
     </view>
@@ -75,6 +83,23 @@ const goods = ref({
 onLoad((options) => {
   goods.value.id = options.id || ''
 })
+
+// 收藏状态：占位本地切换，后续接接口
+const isFav = ref(false)
+const toggleFav = () => {
+  isFav.value = !isFav.value
+  uni.showToast({ title: isFav.value ? '已收藏（占位）' : '已取消收藏（占位）', icon: 'none' })
+}
+
+// 跳转购物车页
+const goCart = () => {
+  uni.navigateTo({ url: '/pages/cart/cart' })
+}
+
+// 加入购物车：占位提示，后续接接口
+const addCart = () => {
+  uni.showToast({ title: '已加入购物车（占位）', icon: 'none' })
+}
 </script>
 
 <style scoped>
@@ -219,15 +244,41 @@ onLoad((options) => {
   right: 0;
   bottom: 0;
   display: flex;
+  align-items: center;
   height: 100rpx;
   background-color: #ffffff;
   box-shadow: 0 -2rpx 10rpx rgba(0, 0, 0, 0.05);
+}
+/* 左侧图标入口：收藏 / 购物车 */
+.bar-icon-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 110rpx;
+  height: 100rpx;
+}
+.bar-icon {
+  font-size: 36rpx;
+  line-height: 1;
+}
+.bar-icon-active {
+  color: #e93b3d;
+}
+.bar-icon-name {
+  margin-top: 4rpx;
+  font-size: 20rpx;
+  color: #666666;
+}
+.bar-icon-name-active {
+  color: #e93b3d;
 }
 .bar-btn {
   display: flex;
   align-items: center;
   justify-content: center;
   flex: 1;
+  height: 100rpx;
   font-size: 30rpx;
   color: #ffffff;
 }

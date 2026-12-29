@@ -1,10 +1,19 @@
 <template>
   <view class="page">
-    <!-- 顶部区域：自定义导航 + 搜索栏，点击跳搜索结果页 -->
+    <!-- 顶部区域：搜索框可直接输入搜索，回车/点搜索按钮后带关键词跳搜索结果页 -->
     <view class="top-bar" :style="{ paddingTop: statusBarHeight + 'px' }">
-      <view class="search-box" @click="goSearch">
+      <view class="search-box">
         <text class="search-icon">🔍</text>
-        <text class="search-placeholder">搜索商品</text>
+        <input
+          class="search-input"
+          v-model="keyword"
+          placeholder="搜索商品"
+          confirm-type="search"
+          @confirm="goSearch"
+        />
+        <view class="search-btn" @tap="goSearch">
+          <text class="search-btn-text">搜索</text>
+        </view>
       </view>
     </view>
 
@@ -51,10 +60,12 @@
 <script setup>
 import { ref } from 'vue'
 
-// 跳转搜索结果页
+// 搜索：首页搜索框直接输入，回车或点搜索按钮后带关键词跳搜索结果页执行搜索
+const keyword = ref('')
 const goSearch = () => {
+  const kw = (keyword.value || '').trim()
   uni.navigateTo({
-    url: '/pages/goods/search',
+    url: kw ? `/pages/goods/search?keyword=${encodeURIComponent(kw)}` : '/pages/goods/search',
   })
 }
 
@@ -109,13 +120,13 @@ const goodsList = ref([
   background-color: #ffffff;
   padding-bottom: 16rpx;
 }
-/* 搜索框：圆角灰底占位，后续接真实搜索 */
+/* 搜索框：圆角灰底，内含输入框可直接搜索 */
 .search-box {
   display: flex;
   align-items: center;
   height: 64rpx;
   margin: 16rpx 24rpx 0;
-  padding: 0 24rpx;
+  padding: 0 8rpx 0 24rpx;
   background-color: #f2f2f2;
   border-radius: 32rpx;
 }
@@ -123,9 +134,25 @@ const goodsList = ref([
   font-size: 28rpx;
   margin-right: 12rpx;
 }
-.search-placeholder {
+.search-input {
+  flex: 1;
+  height: 64rpx;
   font-size: 26rpx;
-  color: #999999;
+  color: #333333;
+}
+.search-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 52rpx;
+  padding: 0 24rpx;
+  margin-left: 8rpx;
+  background-color: #e93b3d;
+  border-radius: 26rpx;
+}
+.search-btn-text {
+  font-size: 24rpx;
+  color: #ffffff;
 }
 
 /* 轮播图：统一样式色块占位 */
