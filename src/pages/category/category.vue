@@ -1,9 +1,9 @@
 <template>
   <view class="page">
-    <!-- 顶部搜索框：占位样式，后续接搜索逻辑 -->
-    <view class="search-box">
+    <!-- 顶部搜索框：点击跳搜索结果页 -->
+    <view class="search-box" @click="goSearch">
       <text class="search-icon">🔍</text>
-      <text class="search-placeholder">搜索商品（占位）</text>
+      <text class="search-placeholder">搜索商品</text>
     </view>
 
     <!-- 左右分栏区域：搜索框下方占满剩余高度 -->
@@ -27,7 +27,7 @@
           <text>{{ currentMenuName }}（占位）</text>
         </view>
         <view class="cate-grid">
-          <view class="cate-item" v-for="sub in currentSubList" :key="sub.id">
+          <view class="cate-item" v-for="sub in currentSubList" :key="sub.id" @click="goSearch(sub)">
             <view class="cate-icon" :style="{ backgroundColor: sub.color }">
               <text>{{ sub.icon }}</text>
             </view>
@@ -119,6 +119,14 @@ const currentMenuName = computed(() => {
 const currentSubList = computed(() => {
   return subCateMap.value[currentMenuId.value] || []
 })
+
+// 跳转搜索结果页：带二级分类名作为筛选条件，不带参数则显示全部
+const goSearch = (sub) => {
+  const cat = sub ? '?cat=' + encodeURIComponent(sub.name) : ''
+  uni.navigateTo({
+    url: '/pages/goods/search' + cat,
+  })
+}
 
 // 切换一级菜单：更新选中 id，右侧列表随之变化
 const selectMenu = (id) => {

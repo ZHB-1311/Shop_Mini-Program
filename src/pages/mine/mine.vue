@@ -30,7 +30,7 @@
 
     <!-- 功能菜单列表：占位入口，后续接对应页面 -->
     <view class="menu-card">
-      <view class="menu-item" v-for="item in menuList" :key="item.id">
+      <view class="menu-item" v-for="item in menuList" :key="item.id" @tap="onMenuTap(item)">
         <view class="menu-left">
           <text class="menu-icon" :style="{ backgroundColor: item.color }">{{ item.icon }}</text>
           <text class="menu-name">{{ item.name }}</text>
@@ -50,9 +50,18 @@ const orderList = ref([
   { id: 4, name: '退换/售后', icon: '🔄', color: '#fce4ec' },
 ])
 
+// 菜单点击：收货地址已接页面，其余占位
+function onMenuTap(item) {
+  if (item.path) {
+    uni.navigateTo({ url: item.path })
+    return
+  }
+  uni.showToast({ title: item.name + '（占位）', icon: 'none' })
+}
+
 // 功能菜单占位数据：后续逐项接页面
 const menuList = ref([
-  { id: 1, name: '收货地址', icon: '📍', color: '#ffe1e1' },
+  { id: 1, name: '收货地址', icon: '📍', color: '#ffe1e1', path: '/pages/address/address' },
   { id: 2, name: '优惠券', icon: '🎟️', color: '#fffde7' },
   { id: 3, name: '我的收藏', icon: '⭐', color: '#fff3e0' },
   { id: 4, name: '联系客服', icon: '💬', color: '#e3f2fd' },

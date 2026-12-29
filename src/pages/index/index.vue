@@ -1,10 +1,10 @@
 <template>
   <view class="page">
-    <!-- 顶部区域：自定义导航 + 搜索栏占位 -->
+    <!-- 顶部区域：自定义导航 + 搜索栏，点击跳搜索结果页 -->
     <view class="top-bar" :style="{ paddingTop: statusBarHeight + 'px' }">
-      <view class="search-box">
+      <view class="search-box" @click="goSearch">
         <text class="search-icon">🔍</text>
-        <text class="search-placeholder">搜索商品（占位）</text>
+        <text class="search-placeholder">搜索商品</text>
       </view>
     </view>
 
@@ -50,6 +50,13 @@
 
 <script setup>
 import { ref } from 'vue'
+
+// 跳转搜索结果页
+const goSearch = () => {
+  uni.navigateTo({
+    url: '/pages/goods/search',
+  })
+}
 
 // 跳转商品详情页：携带商品 id，详情页据此展示数据
 const goDetail = (item) => {
