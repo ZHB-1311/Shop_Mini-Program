@@ -1,13 +1,14 @@
 <template>
   <view class="page">
-    <!-- 用户信息卡：红底头部，头像昵称占位，未接登录接口 -->
-    <view class="user-card">
+    <!-- 用户信息卡：未登录点击登录，已登录展示昵称、可退出 -->
+    <view class="user-card" @tap="onUserCardTap">
       <view class="avatar">
-        <text class="avatar-icon">👤</text>
+        <text class="avatar-icon">{{ userInfo && userInfo.avatar ? '' : '👤' }}</text>
+        <image v-if="userInfo && userInfo.avatar" class="avatar-img" :src="userInfo.avatar" />
       </view>
       <view class="user-info">
-        <text class="nickname">未登录（占位）</text>
-        <text class="desc">点击登录查看更多信息</text>
+        <text class="nickname">{{ userInfo ? userInfo.nickname : '未登录' }}</text>
+        <text class="desc">{{ userInfo ? '点击退出登录' : '点击登录查看更多信息' }}</text>
       </view>
       <text class="arrow">›</text>
     </view>
@@ -70,6 +71,38 @@ const menuList = ref([
 ])
 
 import { ref } from 'vue'
+import { isLoggedIn, getUserInfo, login, logout } from '../../api/auth.js'
+
+// 登录态：从本地缓存读取，点击用户卡触发登录/退出
+const userInfo = ref(getUserInfo())
+
+// 用户卡点击：未登录执行登录，已登录确认后退出
+async function onUserCardTap() {
+  if (isLoggedIn()) {
+    const confirm = await new Promise((resolve) => {
+      uni.showModal({
+        title: '提示',
+        content: '确定退出登录吗？',
+        success: (res) => resolve(res.confirm),
+      })
+    })
+    if (!confirm) return
+    logout()
+    userInfo.value = null
+    uni.showToast({ title: '已退出登录', icon: 'none' })
+    return
+  }
+  try {
+    uni.showLoading({ title: '登录中' })
+    await login()
+    userInfo.value = getUserInfo() || { nickname: '微信用户', avatar: '' }
+    uni.hideLoading()
+    uni.showToast({ title: '登录成功', icon: 'success' })
+  } catch (e) {
+    uni.hideLoading()
+    uni.showToast({ title: '登录失败，请重试', icon: 'none' })
+  }
+}
 </script>
 
 <style scoped>
@@ -99,6 +132,12 @@ import { ref } from 'vue'
 }
 .avatar-icon {
   font-size: 56rpx;
+}
+.avatar-img {
+  position: absolute;
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: 50%;
 }
 .user-info {
   flex: 1;
